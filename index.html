@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blockhaus: play-grade 3D studio</title>
+<meta name="description" content="Blockhaus is a small 3D and interactive studio. We build websites, launches and installations you can push, pull and poke.">
+<meta property="og:title" content="Blockhaus: play-grade 3D studio">
+<meta property="og:description" content="Blockhaus is a small 3D and interactive studio. We build websites, launches and installations you can push, pull and poke.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#EEEBE4">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://www.vividsites.app/media/flagship/blockhaus/hero-still.jpg">
+<script>
+/* watchdog, outside the module: if three.js / WebGL never boots, lift the loader onto the designed still */
+window.__t0 = performance.now();
+(function(){
+  try {
+    var c = document.createElement('canvas');
+    var g = c.getContext('webgl2') || c.getContext('webgl');
+    if (!g) {
+      document.documentElement.classList.add('nogl');
+    } else {
+      var lose = g.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+    }
+  } catch (e) {
+    document.documentElement.classList.add('nogl');
+  }
+})();
+setTimeout(function(){
+  if (window.__booted || window.__lifted) return;
+  document.documentElement.classList.add('nogl', 'boot-fail');
+  var l = document.getElementById('loader');
+  if (l) {
+    l.style.transition = 'opacity .6s';
+    l.style.opacity = '0';
+    setTimeout(function(){ l.style.display = 'none'; }, 650);
+  }
+  document.body && document.body.classList.remove('locked');
+  window.__lifted = 'watchdog';
+}, 10000);
+</script>
+</head>
+<body class="locked" data-state="loading">
+
+<div id="loader" aria-hidden="true">
+  <div class="stack"><i class="blk"></i><i class="blk"></i><i class="blk"></i><i class="blk"></i></div>
+  <div class="lnote mono">Blockhaus <b>/</b> stacking the toybox</div>
+  <div class="lcount"><span class="dg"><i>0</i></span><span class="dg"><i>0</i></span><span class="dg"><i>0</i></span></div>
+  <div class="lwipe"></div>
+</div>
+
+<header class="chrome" id="chrome">
+  <a href="#top" class="wm" aria-label="Blockhaus home"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span>blockhaus</a>
+  <div class="ticker mono" aria-live="polite"><span class="sq" aria-hidden="true"></span><span class="tw" id="tick"><span>Now booking Q1 ’27 · 3 seats left</span></span></div>
+  <div class="cta">
+    <a href="#contact" class="talk"><span class="dot" aria-hidden="true"></span>Start a project <span class="ar" aria-hidden="true">↗</span></a>
+    <button type="button" class="mbtn" id="mbtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span class="g4" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+  </div>
+</header>
+
+<nav id="menu" aria-label="Main">
+  <div class="tiles">
+    <a class="tile on" href="#top" data-sec="top"><span class="mono">01 / Home</span><b>Toybox</b></a>
+    <a class="tile" href="#work" data-sec="work"><span class="mono">02 / Work</span><b>Play</b></a>
+    <a class="tile" href="#studio" data-sec="studio"><span class="mono">03 / Studio</span><b>People</b></a>
+    <a class="tile" href="#contact" data-sec="contact"><span class="mono">04 / Contact</span><b>Say hi</b></a>
+  </div>
+  <div class="nl">
+    <div>
+      <p>The Toybox<br><span class="mono nl-sub">one letter a season</span></p>
+      <p class="mono nl-msg" data-nl-msg role="status" aria-live="polite"></p>
+    </div>
+    <form data-nl-form novalidate>
+      <input type="email" placeholder="you@example.com" aria-label="Menu newsletter email" autocomplete="email" required>
+      <button type="submit" aria-label="Subscribe to menu newsletter">→</button>
+    </form>
+  </div>
+  <a class="mrow" href="#lab"><span class="mono">Blockhaus Lab: experiments</span><span aria-hidden="true">↗</span></a>
+</nav>
+
+<canvas id="ribbon" data-testid="ribbon-canvas" aria-hidden="true"></canvas>
+<div class="rider" id="rider" aria-hidden="true">
+  <img src="https://www.vividsites.app/media/flagship/blockhaus/work/p2-s.jpg" alt="" referrerpolicy="no-referrer">
+  <span class="rl mono">Now playing: Shoal Atlas</span>
+</div>
+<div class="peek" id="peek" aria-hidden="true"><img alt="" referrerpolicy="no-referrer"></div>
+
+<div class="gauge mono" id="gauge" aria-hidden="true"><span id="gnum">000</span><span class="trk"><i id="gbar"></i></span></div>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="win" id="win" data-testid="hero-window">
+      <img class="still" src="https://www.vividsites.app/media/flagship/blockhaus/hero-still.jpg" alt="A pile of glossy toy blocks, rings and capsules in orange, bone and graphite" referrerpolicy="no-referrer">
+      <canvas id="heroCanvas" data-testid="hero-canvas"></canvas>
+      <div class="corner mono">Fig. 00: the toybox</div>
+      <div class="hint mono"><span><b aria-hidden="true"></b>push</span><span>click to scatter</span><span>press to shove</span></div>
+    </div>
+    <div class="tab"><h1 class="in"><span class="ln"><span>Play-grade 3D</span></span><span class="ln"><span>for <em>curious</em> brands.</span></span></h1></div>
+    <div class="hrow mono">
+      <div><span class="bk o" aria-hidden="true"></span>Studio: Lisbon / Hong Kong</div>
+      <div><span class="bk" aria-hidden="true"></span>Est. 2017</div>
+      <div><span class="bk" aria-hidden="true"></span>Web · 3D · Motion · Physics</div>
+      <div class="scroll">Scroll <i aria-hidden="true"></i></div>
+    </div>
+  </section>
+
+  <section class="stmt" id="studio">
+    <h2 class="big rv"><span class="ln"><span>Serious craft,</span></span><span class="ln"><span>built for play.</span></span></h2>
+    <div class="cols">
+      <div class="stmt-spacer"></div>
+      <div class="txt rv">
+        <p class="lead fade">Blockhaus is a small studio of designers, 3D artists and creative engineers. We make websites, launches and installations you can push, pull and poke, then fuss over the physics until it feels like a toy you already own.</p>
+        <a href="#work" class="pill fade"><i aria-hidden="true"></i>How we play</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="reel" id="reel">
+    <div class="stick">
+      <div class="words k" id="wk" aria-hidden="true"><span class="wd" data-w="l">Show</span><span class="wd" data-w="r">reel</span></div>
+      <button type="button" class="card" id="rcard" aria-label="Play Blockhaus 2026 showreel">
+        <img class="rposter" src="https://www.vividsites.app/media/flagship/blockhaus/reel-poster.jpg" alt="Showreel frame showing three clay arcade cabinets in orange, coral, and lilac" referrerpolicy="no-referrer">
+        <video id="rvid" muted loop playsinline preload="metadata" poster="https://www.vividsites.app/media/flagship/blockhaus/reel-poster.jpg"></video>
+      </button>
+      <div class="words w" id="ww" aria-hidden="true"><span class="wd" data-w="l">Show</span><span class="wd" data-w="r">reel</span></div>
+      <div class="playb mono" id="playb" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>Play</span></div>
+      <i class="tmark" data-m="0" aria-hidden="true"></i><i class="tmark" data-m="1" aria-hidden="true"></i><i class="tmark" data-m="2" aria-hidden="true"></i><i class="tmark" data-m="3" aria-hidden="true"></i>
+      <div class="meta mono" id="rmeta"><span>Reel ’26: 00:26</span><span>Six worlds, half a minute</span></div>
+    </div>
+  </section>
+
+  <section class="work" id="work" data-view="grid">
+    <div class="whead">
+      <h2 class="rv"><span class="ln"><span>Selected play<sup>(08)</sup></span></span></h2>
+      <div class="r">
+        <p class="blurb mono fade">Eight recent launches, worlds and toys, for brands that would rather be touched than scrolled past.</p>
+        <div class="tog" id="tog" role="group" aria-label="Work layout"><span class="kn" id="kn" aria-hidden="true"></span><button type="button" class="on" data-v="grid" aria-pressed="true">Grid</button><button type="button" data-v="list" aria-pressed="false">Index</button></div>
+      </div>
+    </div>
+    <div class="grid" id="grid" data-testid="work-grid"></div>
+    <div class="index" id="index" data-testid="work-index"></div>
+    <div class="wfoot"><button type="button" class="pill" id="wfootBtn"><i aria-hidden="true"></i>Every project, 2017–<span id="yr2">2026</span></button></div>
+  </section>
+
+  <section class="stmt2" id="lab">
+    <h2 class="big rv"><span class="ln"><span>Things worth</span></span><span class="ln"><span>touching, made to</span></span><span class="ln"><span>outlast a scroll.</span></span></h2>
+    <div class="cols">
+      <div>
+        <div class="minicard fade">
+          <img src="https://www.vividsites.app/media/flagship/blockhaus/work/p5-s.jpg" alt="A candy-coloured sneaker exploding into soft parts" loading="lazy" referrerpolicy="no-referrer">
+          <span class="mono">Lab note 14: soft-body laces</span>
+        </div>
+      </div>
+      <div class="txt rv stmt2-txt">
+        <p class="lead fade">We don't chase trends or ship the same site twice. We pick one strange, tactile idea and sweat every frame of it: the weight of a click, the wobble of a ring, the half-second before a block lands.</p>
+        <p class="lead fade">Strategy, art direction, 3D, sound and engineering sit at one table, so the idea never gets lost in a hand-off. Small team, short lines, long tails.</p>
+        <a href="#contact" class="pill fade"><i aria-hidden="true"></i>Inside the studio</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="fin" id="fin" data-testid="finale-section">
+    <div class="stick">
+      <canvas id="finCanvas" data-testid="finale-canvas"></canvas>
+      <div class="vig" aria-hidden="true"></div>
+      <div class="kin"><div class="blk" id="kin"></div></div>
+      <div class="end" id="fend">
+        <h3>Fifty-eight blocks.<br>Zero <em>glue.</em></h3>
+        <p class="mono fend-note">Every piece you just watched land was drawn in your browser, live, as you scrolled.</p>
+      </div>
+      <div class="cap mono"><span><b aria-hidden="true">■</b> Fig. 01: the haus</span><span id="fcount" data-testid="finale-count">00 / 58 blocks placed</span></div>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="flood" id="flood" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <footer class="foot" id="contact">
+    <div class="fpanel">
+      <div class="ask mono"><i aria-hidden="true"></i>Got something that should be touched?</div>
+      <a href="#contact" class="lets" id="lets" aria-label="Let's build it!">Let's build it!</a>
+      <div class="fgrid">
+        <div><h4>Studio</h4><p>Unit 4, Cobble Yard<br>18 Rua do Forno Velho<br>Lisbon, Portugal</p></div>
+        <div><h4>Say hi</h4><a href="mailto:hello@blockhaus.play" data-copy="hello@blockhaus.play">hello@blockhaus.play</a><a href="mailto:jobs@blockhaus.play" data-copy="jobs@blockhaus.play">jobs@blockhaus.play</a><span class="mono copy-toast" id="copyToast" role="status" aria-live="polite"></span></div>
+        <div><h4>Follow</h4><a href="#work">Journal</a><a href="#lab">Moodboards</a><a href="#reel">Showreel</a><a href="#studio">Community</a></div>
+        <div>
+          <h4>The Toybox, one letter a season</h4>
+          <form data-nl-form novalidate>
+            <input type="email" placeholder="Your email" aria-label="Footer newsletter email" autocomplete="email" required>
+            <button type="submit" aria-label="Subscribe to newsletter">→</button>
+          </form>
+          <p class="mono nl-msg nl-msg-foot" data-nl-msg role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="fbase mono">
+        <span class="wm fbase-wm"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span>© <span id="yr">2026</span> Blockhaus Play Studio</span>
+        <span>Made with too many blocks</span>
+        <a href="#top">Back to the toybox ↑</a>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<div id="player" role="dialog" aria-modal="true" aria-label="Reel player" aria-hidden="true">
+  <button type="button" class="x" id="px">Close ×</button>
+  <video id="pvid" controls playsinline poster="https://www.vividsites.app/media/flagship/blockhaus/reel-poster.jpg"></video>
+</div>
+
+<div id="caseModal" role="dialog" aria-modal="true" aria-label="Project details" aria-hidden="true">
+  <div class="cm-sheet" id="cmSheet">
+    <div class="cm-top">
+      <span class="mono cm-idx" id="cmIdx">01 / 08</span>
+      <button type="button" class="cm-x" id="cmClose" aria-label="Close project details">Close ×</button>
+    </div>
+    <div class="cm-media" id="cmMedia">
+      <img id="cmImg" alt="" referrerpolicy="no-referrer">
+    </div>
+    <div class="cm-body">
+      <div class="cm-head">
+        <h3 id="cmTitle"></h3>
+        <span class="mono cm-year" id="cmYear"></span>
+      </div>
+      <p class="mono cm-disc" id="cmDisc"></p>
+      <p class="lead cm-sum" id="cmSum"></p>
+      <div class="cm-meta">
+        <div><span class="mono cm-k">Client</span><p id="cmClient"></p></div>
+        <div><span class="mono cm-k">Craft</span><p id="cmDeliv"></p></div>
+      </div>
+      <div class="cm-nav">
+        <button type="button" class="pill cm-step" id="cmPrev"><i aria-hidden="true"></i>Previous</button>
+        <button type="button" class="pill cm-step" id="cmNext"><i aria-hidden="true"></i>Next project</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

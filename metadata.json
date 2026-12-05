@@ -1,0 +1,6 @@
+{
+  "name": "Blockhaus: play-grade 3D studio",
+  "description": "Blockhaus is a small 3D and interactive studio. We build websites, launches and installations you can push, pull and poke.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
